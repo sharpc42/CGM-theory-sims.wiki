@@ -18,24 +18,26 @@ The essential question then for interpreting the output is in interpreting those
 
 What we chose:
 
-* A code unit of space [L] is 1 kpc = 3.086 x 10^19 m
-* A code unit of time [T] is 1 Myr = 3.154 x 10^13 s
-* A code unit of mass [M] is 1 solar mass = 1.988 x 10^30 kg
+1. A code unit of space [L] is 1 kpc = 3.086 x 10^19 m
+2. A code unit of time [T] is 1 Myr = 3.154 x 10^13 s
+3. A code unit of mass [M] is 1 solar mass = 1.988 x 10^30 kg
 
-Any physical quantity can be dimensionally reconstructed from these. Let’s run through some examples.
+Any physical quantity can be dimensionally reconstructed from these.
 
-* Velocity: v = x / t = [L] / [T] = kpc Myr^-1
+Let’s run through some examples.
 
-* Acceleration: a = dv/dt = [L] / [T]^2 = kpc Myr^-2 
+* Velocity: v = x / t = [L] / [T] = kpc Myr<sup>-1</sup>
 
-* Mass Density: rho = M / V = [M] / [L]^-3 = M_solar kpc^-3
+* Acceleration: a = dv/dt = [L] / [T]<sup>2</sup> = kpc Myr<sup>-2</sup> 
 
-* Pressure: P = F / A = ( [M] [L] [T]^-2 ) / ( [L]^2 = [M] [L]^-1 [T]^-2 ) = M_solar kpc^-1 Myr^-2
+* Mass Density: rho = M / V = [M] / [L]<sup>-3</sup> = M_solar kpc<sup>-3</sup>
 
-* Energy Density: u = E / V = ( [M] [L]^2 [T]^-2 ) / ( [L]^3 ) = [M] [L]^-1 [T]^-2 = M_solar kpc^-1 Myr^-2
-  * Note that these are the same dimensions are for pressure.
+* Pressure: P = F / A = ( [M] [L] [T]<sup>-2</sup> ) / ( [L]<sup>2</sup> = [M] [L]<sup>-1</sup> [T]<sup>-2</sup> ) = M_solar kpc<sup>-1</sup> Myr<sup>-2</sup>
 
-* Magnetic Field Strength: B = sqrt( 2 * P_B ) = [P]^1/2 = ([M] [L]^-1 [T]^-2)^1/2 = [M]^1/2 [L]^-1/2 [T]^-1
+* Energy Density: u = E / V = ( [M] [L]<sup>2</sup> [T]<sup>-2</sup> ) / ( [L]<sup>3</sup> ) = [M] [L]<sup>-1</sup> [T]<sup>-2</sup> = M_solar kpc<sup>-1</sup> Myr<sup>-2</sup>
+  * Note that these are the same dimensions as for pressure. This is often a physically useful fact; just because one is "thought of" as such doesn't mean it isn't still dimensionally equivalent to the other.
+
+* Magnetic Field Strength: B = sqrt( 2 * P_B ) = [P]<sup>1/2</sup> = ([M] [L]<sup>-1</sup> [T]<sup>-2</sup>)<sup>1/2</sup> = [M]<sup>1/2</sup> [L]<sup>-1/2</sup> [T]<sup>-1</sup>
   * Here we have utilized the fact that magnetic pressure in a magnetohydrodynamic environment scales as the square of the magnetic field strength. This handily allows us to dodge the issue of how to otherwise express the units of Teslas or Gausses in terms of SI units, for our computational purposes at least.
 
 **To be clear**: The idea with code units is that you just type in just the number of the quantity in question into the code, parameter file, etc., with the guarantee that it will be accurate _so long as_ you make sure it has been converted to _these_ physical dimensions.
