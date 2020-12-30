@@ -1,1 +1,3 @@
 Welcome to the CGM-theory-sims wiki! This is a work in progress as both the wiki and the code files are updated to the project's current status. Until this message says otherwise, any files in the repo are incomplete, no longer relevant, etc., if you should so choose to clone them.
+
+Furthermore, for the time being, while it would be nice to have this be more general, the wiki for now is tailored the UW supercomputer Hyak on which the code has so far been tested.
