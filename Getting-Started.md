@@ -2,7 +2,7 @@ Let's go over how to set up both our code and the accompanying Athena++ framewor
 
 # Download and Setup
 
-Athena++ is required to run the CGM Virtual Environment. To get Athena++, you’ll need to head over to the download page and follow its instructions. (https://princetonuniversity.github.io/athena/download.html) If you’re familiar with Git and repositories, then you’ll be right at home.
+Athena++ is required to run the CGM Virtual Environment. To get Athena++, you’ll need to head over to the download page and follow its [instructions](https://princetonuniversity.github.io/athena/download.html). If you’re familiar with Git and repositories, then you’ll be right at home.
 
 Now that you have that, you’ll want to download the CGM Virtual Environment itself. Head over to our download page and follow its instructions. ([Insert page here once it’s up.]) Again, if you know Git, you’ll be right at home.
 
@@ -49,7 +49,8 @@ Next, type in “make clean” then “make”. This erases previous versions of
 
 **Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra “-b” to the above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
 
-(You can pass other keys which affect various things to include parallel computation, which we cover in the companion section. If you’re interested, you can find the whole list of possibilities at https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring.)
+(You can pass other keys which affect various things to include parallel computation, which we cover in the companion section. If you’re interested, you can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
+
 After you type in “make” and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under “Contact” — change directories to the “bin” folder. 
 
 Now you’re ready to run a simulation!
@@ -68,7 +69,7 @@ This is fairly more complicated. While you can run serial on a single node on a 
 
 ### Hyak-specific Instructions
 
-This is a quick overview of the information available at https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users. Always default to what’s in here if there are any conflicts or questions or otherwise weirdness between it and our summary here. We’re just trying to cover the quick and dirty details particular to using the CGM Virtual Environment.
+This is a quick overview of the information available at the [official Hyak wiki](https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users). Always default to what’s in here if there are any conflicts or questions or otherwise weirdness between it and our summary here. We’re just trying to cover the quick and dirty details particular to using the CGM Virtual Environment.
 
 [Login instructions and such]
 
@@ -86,7 +87,7 @@ Next, type in “make clean” and then “make.” This erases previous version
 
 **Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra “-b” to your above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
 
-(You can pass other keys which affect various things. You can find the whole list of possibilities at https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring.)
+(You can pass other keys which affect various things. You can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
 
 After you type in “make” and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under “Contact” — change directories to the “bin” folder. Now you’re ready to run a simulation!
 
@@ -118,7 +119,7 @@ If you insist on using VTK with parallel anyway, that’s technically fine, but 
 
 ### Rendering and Plotting with the CGM Virtual Environment
 
-### By design, rendering and plotting is handled [nearly?] identically as with the HDF5 case.
+By design, rendering and plotting is handled [nearly?] identically as with the HDF5 case.
 
 ## HDF5
 
