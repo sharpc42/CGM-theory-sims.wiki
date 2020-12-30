@@ -1,0 +1,1 @@
+Welcome to the CGM-theory-sims wiki! This is a work in progress as both the wiki and the code files are updated to the project's current status. Until this message says otherwise, any files in the repo are incomplete, no longer relevant, etc., if you should so choose to clone them.
