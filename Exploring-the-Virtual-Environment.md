@@ -103,3 +103,5 @@ Then the total energy update each cell is simply
 We decided that this is the simplest option computationally while still being physically representative.
 
 # Magnetic Fields
+
+Magnetic fields likely constitute a key component of the circumgalactic environment. They have been estimated to exist on upwards of a microgauss scale. ([source]) At this level, they may impede otherwise ordinary hydrostatic processes. This potential plays an important role in ongoing investigations, and so for now we include a way to implement a linear, homogenous field. The ultimate goal is to allow the user to iterate through a variety of _B_-field topologies. The main requirement is that they be physically realistic: that is, that they satisfy _div(B)_ = 0.
