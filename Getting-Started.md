@@ -101,7 +101,7 @@ Once the simulation is completed, copy and paste the output files to your own de
 
 # The Parameter Input File
 
-This is our Athena++ file for you to edit in order to manipulate and set different varieties of different environments. This should be the primary file you should be using in such a direct manner without touching source code. The file consists of all the parameters utilized by the C++ problem code.
+This is our Athena++ file for you to edit in order to manipulate and set different varieties of different environments. This should be the primary file you directly use without touching source code. The file consists of all the parameters utilized by the C++ problem code.
 
 ## Comment and Job
 
