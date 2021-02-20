@@ -101,7 +101,7 @@ Once the simulation is completed, copy and paste the output files to your own de
 
 # The Parameter Input File
 
-This is the file to edit in order to manipulate and set different varieties of different environments. This should be the primary file you should be using in such a direct manner without touching source code. The file consists of all the parameters utilized by the C++ problem code.
+This is our Athena++ file for you to edit in order to manipulate and set different varieties of different environments. This should be the primary file you should be using in such a direct manner without touching source code. The file consists of all the parameters utilized by the C++ problem code.
 
 ## Comment and Job
 
@@ -119,7 +119,9 @@ We've set the render output for every 10 Megayears: which is ten times our code 
 
 ## Time
 
-This is very practically useful albeit for one input only. The user will mainly be interested in the "tlim" variable which specifies in time code units how long the simulation is to run for. The rest of it should probably be left alone unless the user specifically and deliberately knows better. 
+This is very practically useful albeit for one input only. The user will mainly be interested in the "tlim" variable which specifies in time code units how long the simulation is to run for. 
+
+The rest of it should probably be left alone unless the user specifically and deliberately knows better. 
 
 ### But I Insist...
 
