@@ -147,7 +147,7 @@ The "x1min" and "x1max" variables define -- in physical code units -- the inner 
 
 Finally, boundary conditions. The three options available are "reflecting," "periodic," and "outflow." These mostly do as they suggest. For example, outflow can be used when streams are expected to carry gas out beyond the simulated system, and reflected can be used in cases of symmetry to simplify computational complexity in larger environments, e.g., in our case either side of a galactic disk. 
 
-The one catch is that periodic, which can let you pretend this is one part of a larger system extending out beyond the mesh, must apply to *both* sides of the appropriate dimension, not just one. In other words, for a given dimension's section you can have a mix of "reflecting" and "outflow," but only "periodic" and "periodic." This is the case in our default parameter file.
+The one catch is that periodic, which can let you pretend this is one part of a larger system extending out beyond the mesh, must apply to *both* sides of the appropriate dimension, not just one. In other words, for a given dimension's section you may have a mix of "reflecting" and "outflow," but can have only "periodic" and "periodic" both. This is the case in our default parameter file.
 
 ## Hydro
 
