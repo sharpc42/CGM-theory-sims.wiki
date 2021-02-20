@@ -153,7 +153,7 @@ The one catch is that periodic, which can let you pretend this is one part of a 
 
 This section sparsely informs thermal properties of the mesh's physics. 
 
-Gamma indicates degrees of freedom in the ideal gas law, and we set it to 5/2 = 2.5 for the generic CGM environment. 
+Gamma indicates degrees of freedom in the equipartition theorem and such, and we set it to 5/2 = 2.5 for the generic CGM environment. 
 
 Meanwhile "grav_acc2" is the parameter specifying gravitational acceleration, which in Athena++ is generally assumed to be a linear gradient like that we see on the surface of Earth; in the CGM environment this is a fair approximation. The default is calculated for a generic Milky Way-esque spiral galaxy using centripetal acceleration in a force equilibrium with the typical physical values for velocity and radius.
 
