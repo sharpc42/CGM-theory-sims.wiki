@@ -4,7 +4,7 @@ Let's go over how to set up both our code and the accompanying Athena++ framewor
 
 Athena++ is required to run the CGM Virtual Environment. To get Athena++, you’ll need to head over to the download page and follow its [instructions](https://princetonuniversity.github.io/athena/download.html). If you’re familiar with Git and repositories, then you’ll be right at home.
 
-Now that you have that, you’ll want to download the CGM Virtual Environment itself. You'll want to copy the repo's web address, start up the command line, go to the directory of your choice on your computer (using commands like "cd ..."), then type in "git clone https://github.com/CGM-theory-sims" which will begin the download. To grab any updates in the future, you just have to type "git pull" at any time you wish.
+Now that you have that, you’ll want to download the CGM Virtual Environment itself. You'll want to copy the repo's web address, start up the command line, go to the directory of your choice on your computer (using commands like "cd ..."), then type in "git clone https://github.com/sharpc42/CGM-theory-sims" which will begin the download. To grab any updates in the future, you just have to type "git pull" at any time you wish.
 
 Again, if you know Git, you’ll be right at home.
 
