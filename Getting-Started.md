@@ -4,11 +4,11 @@ Let's go over how to set up both our code and the accompanying Athena++ framewor
 
 Athena++ is required to run the CGM Virtual Environment. To get Athena++, you’ll need to head over to the download page and follow its [instructions](https://princetonuniversity.github.io/athena/download.html). If you’re familiar with Git and repositories, then you’ll be right at home.
 
-Now that you have that, you’ll want to download the CGM Virtual Environment itself. You'll want to copy the repo's web address, start up the command line, go to the directory of your choice on your computer (using commands like "cd ..."), then type in "git clone https://github.com/sharpc42/CGM-theory-sims" which will begin the download. To grab any updates in the future, you just have to type "git pull" at any time you wish.
+Now that you have that, you’ll want to download the CGM Virtual Environment itself. You'll want to copy the repo's web address, start up the command line, go to the directory of your choice on your computer (using commands like `cd ...`), then type in `git clone https://github.com/sharpc42/CGM-theory-sims` which will begin the download. To grab any updates in the future, you just have to type `git pull` at any time you wish.
 
 Again, if you know Git, you’ll be right at home.
 
-**The important part**: To get the CVE to work according to design, you _must_ have the Athena++ installation (typically a folder called "athena-public-version") be located in the top folder of the CVE installation. So cut-and-paste, drag-and-drop, or move with "mv ..." to get that folder into the top "CGM-theory-sims" folder alongside the main CVE file and custom "athinput.cgm" Athena++ input parameter file.
+**The important part**: To get the CVE to work according to design, you _must_ have it inside the `bin` folder of the Athena++ installation (typically a folder called `athena-public-version`). So cut-and-paste, drag-and-drop, or move with `mv ...` to get that folder into the top `CGM-theory-sims` folder alongside the main CVE file and custom `athinput.cgm` Athena++ input parameter file.
 
 # OS-specific Instructions
 
@@ -27,11 +27,11 @@ The way they were written, make sure to pick whichever your setup is, and then r
 
 You’ve downloaded both the CGM Virtual Environment and Athena++ to your platform, and due to the wonders of Git have already implicitly set them up. Now, you’ll need to take the following steps.
 
-* Copy and paste the file “athinput.cgm” from your CGM Virtual Environment download directory into the “bin” folder of where you installed Athena++ (which should have the parent folder “athena-public-version.”)
+* Copy and paste the file `athinput.cgm` from your CGM Virtual Environment download directory into the `bin` folder of where you installed Athena++ (which should have the parent folder `athena-public-version.`)
 
-* Similarly copy and paste the file “cgm.cpp” from your CGM Virtual Environment download directory into the “pgen” folder under the “src” folder of where you installed Athena++
+* Similarly copy and paste the file `cgm.cpp` from your CGM Virtual Environment download directory into the `pgen` folder under the `src` folder of where you installed Athena++
 
-* For output file processing, you’ll simply need to decide where in your file system you want it to take place, for organization’s sake, then copy and paste the [relevant Python files] to that location. Whenever you run a simulation, you’ll want to copy and paste the output files, of the type you specify in the parameter input text file (typically either “.vtk” or “.athdf”), from the “bin” folder in your Athena++ directory to that file location which you’ve designated for processing.
+* For output file processing, you’ll simply need to decide where in your file system you want it to take place, for organization’s sake, then copy and paste the [relevant Python files] to that location. Whenever you run a simulation, you’ll want to copy and paste the output files, of the type you specify in the parameter input text file (typically either `.vtk` or `.athdf`), from the `bin` folder in your Athena++ directory to that file location which you’ve designated for processing.
 
 **Command Line Quick Tutorial**
 
@@ -43,19 +43,19 @@ This is the simple part. If you’re running the CGM Virtual Environment and Ath
 
 Once you’ve gotten the relevant files in their respective folders as was previously detailed, you just need to hop into your OS command line and start inputting.
 
-First, Athena++ needs to be configured correctly. Make sure you’re in the “athena-public-version” parent folder. Then, type in the following: which for a serial setup is the generic, always-needed command sans magnetic fields:
+First, Athena++ needs to be configured correctly. Make sure you’re in the `athena-public-version` parent folder. Then, type in the following: which for a serial setup is the generic, always-needed command sans magnetic fields:
 
     ./configure.py --prob cgm
 
-This tells Athena++ that you are running the “cgm.cpp” problem file we’ve provided.
+This tells Athena++ that you are running the `cgm.cpp` problem file we’ve provided.
 
-Next, type in “make clean” then “make”. This erases previous versions of key files, in particular the main “athena” file, and then builds new ones from the specified problem files with the passed keys, of which in this baseline command we have passed none.
+Next, type in `make clean` then `make`. This erases previous versions of key files, in particular the main `athena` file, and then builds new ones from the specified problem files with the passed keys, of which in this baseline command we have passed none.
 
-**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra “-b” to the above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
+**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra `-b` to the above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
 
 (You can pass other keys which affect various things to include parallel computation, which we cover in the companion section. If you’re interested, you can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
 
-After you type in “make” and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under “Contact” — change directories to the “bin” folder. 
+After you type in `make` and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under `Contact` — change directories to the `bin` folder. 
 
 Now you’re ready to run a simulation!
 
@@ -65,7 +65,7 @@ To do that, once in the “bin” folder, type
 
 This tells Athena++ to execute using the parameter input text file we’ve provided. To understand how to setup different CGM scenarios, check out the parameter input file section coming up here in a bit.
 
-Once the simulation is completed, copy and paste the output files to your own designated output processing folder for visualization and analysis using our rendering and plotting code. We’ll cover this in detail under “Output File Processing.”
+Once the simulation is completed, copy and paste the output files to your own designated output processing folder for visualization and analysis using our rendering and plotting code. We’ll cover this in detail under `Output File Processing.`
 
 ## Running From Hyak
 
@@ -79,21 +79,21 @@ This is a quick overview of the information available at the [official Hyak wiki
 
 ### General Instructions
 
-Once you’ve gotten the relevant files in their respective folders, unlike with serial processing you have a bit more preliminary legwork to do. Outputs for parallel computations are best handled for us with the “hdf5” format. See the “Output File Processing” for install instructions. [where there will be install instructions for this including what the below-mentioned “your hdf5 location” would be referring to.]
+Once you’ve gotten the relevant files in their respective folders, unlike with serial processing you have a bit more preliminary legwork to do. Outputs for parallel computations are best handled for us with the `hdf5` format. See the `Output File Processing` for install instructions. [where there will be install instructions for this including what the below-mentioned “your hdf5 location” would be referring to.]
 
 First, Athena++ needs to be configured correctly. Make sure you’re in the “athena-public-version” parent folder. Then, type in the following, which is your baseline parallel command sans magnetic fields:
 
     ./configure.py --prob cgm -mpi -hdf5 --hdf5_path [your hdf5 location] --cxx icc
 
-This tells Athena++ several things: first, that you are running the “cgm.cpp” problem file we’ve provided; second, that you are running in parallel on multiple nodes (the number of which you already specified) with MPI; third, that you are using “hdf5” for output files (though they specifically come out of Athena++ as “.athdf”); fourth, that you are using ICC for the C++ compiler.
+This tells Athena++ several things: first, that you are running the `cgm.cpp` problem file we’ve provided; second, that you are running in parallel on multiple nodes (the number of which you already specified) with MPI; third, that you are using “hdf5” for output files (though they specifically come out of Athena++ as `.athdf`); fourth, that you are using ICC for the C++ compiler.
 
-Next, type in “make clean” and then “make.” This erases previous versions of key files, in particular the main “athena” file, and then builds new ones from the specified problem files with the extra keys such as “-mpi” which we’ve passed above.
+Next, type in `make clean` and then `make.` This erases previous versions of key files, in particular the main `athena` file, and then builds new ones from the specified problem files with the extra keys such as `-mpi` which we’ve passed above.
 
-**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra “-b” to your above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
+**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra `-b` to your above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
 
 (You can pass other keys which affect various things. You can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
 
-After you type in “make” and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under “Contact” — change directories to the “bin” folder. Now you’re ready to run a simulation!
+After you type in `make` and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under `Contact` — change directories to the “bin” folder. Now you’re ready to run a simulation!
 
 To do that, once in the “bin” folder, type
 
