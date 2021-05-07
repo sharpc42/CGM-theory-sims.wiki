@@ -63,7 +63,7 @@ This all requires a user-provided parameter input file `athinput.cgm` which was 
 
 First, there's the stuff we need to make sure that Athena++ configures correctly for the problem you desire.
 
-Want magnetic fields? Make sure to head to the `<problem>` subsection, and edit `mag_fields to be `1` (`True`) instead of `0` (`False`) which is also the default. This makes it a magnetohydrodynamic simulation run instead of a plain hydrodynamic one. Other useful options are in there, and we'll cover them in the `Parameter Input` section.
+Want magnetic fields? Make sure to head to the `<problem>` subsection, and edit `mag_fields` to be `1` (`True`) instead of `0` (`False`) which is also the default. This makes it a magnetohydrodynamic simulation run instead of a plain hydrodynamic one. Other useful options are in there, and we'll cover them in the `Parameter Input` section.
 
 If something goes wrong, if an error message is given, if an exception is thrown, please copy and paste it into a message to us via the info provided in the `Contact` section. If you learn something, don't keep it to yourself!
 
@@ -127,15 +127,15 @@ Mainly the comment section gives you what you need for configuration. This is ba
 
 This concerns history data first, rendering data second. 
 
-The history data can be useful, but we're usually interested in the rendering data. This can be in terms of .vtk or .hdf5 files typically (and that is all we support). VTK is simpler and useful for single core on personal computers and such, while HDF5 is more complicated but very useful for multicore computations. 
+The history data can be useful, but we're usually interested in the rendering data. This can be in terms of `.vtk` or `.ahdf` files typically (and that is all we support). VTK is simpler and useful for single core on personal computers and such, while HDF5 is more complicated but very useful for multicore computations. 
 
-Regardless, each output section aside from specifying file type (avoid touching the .hst type in "output1") mainly requires you to specify the code time unit interval between file outputs. This is analogous to "frames per second" in film and video games. The larger your "dt" variable input (greater than one) then the faster a smooth replay of your output renders will appear to march through the simulation. Conversely smaller "dt" inputs give finer grain renders which progress through the simulation much more slowly. 
+Regardless, each output section aside from specifying file type (avoid touching the `.hst` parameter in subsection `output1`) mainly requires you to specify the code time unit interval between file outputs. This is analogous to "frames per second" in film and video games. The larger your `dt` variable input (greater than one) then the faster a smooth replay of your output renders will appear to march through the simulation. Conversely smaller `dt` inputs give finer grain renders which progress through the simulation much more slowly. 
 
 We've set the render output for every 10 Megayears: which is ten times our code units for time.
 
 ## Time
 
-This is very practically useful albeit for one input only. The user will mainly be interested in the "tlim" variable which specifies in time code units how long the simulation is to run for. 
+This is very practically useful albeit for one input only. The user will mainly be interested in the `tlim` variable which specifies in time code units how long the simulation is to run for. 
 
 The rest of it should probably be left alone unless the user specifically and deliberately knows better. 
 
@@ -143,9 +143,9 @@ The rest of it should probably be left alone unless the user specifically and de
 
 There's the Courant-Friedrichs-Lewis number or CFL limit, which sets a tradeoff between computational stability and total physical accuracy; lower is more stable, and anything more than 1 is not viable. 
 
-The computer cycle cutoff is set by "nlim" but we keep this at -1 in value to remove it as a limit in simulation. 
+The computer cycle cutoff is set by `nlim` but we keep this at `-1` in value to remove it as a limit in simulation. 
 
-The integrator is set at "vl2" for the Van Leers integrator which is better for steep density gradients in multiphase environments like ours prone to shocks. (McCourt et al., 2016) 
+The integrator is set at `vl2` for the Van Leers integrator which is better for steep density gradients in multiphase environments like ours prone to shocks. (McCourt et al., 2016) 
 
 The final parameters also affect stability vs. accuracy or output for computational cycles. 
 
@@ -157,9 +157,9 @@ As the name implies, this affects how the virtual space is laid out for physics,
 
 For each dimension, the parameters involved are these, using the x-direction as an example:
 
-The "nx1" variable sets the *cell number* in that (x) direction. This is directly akin to setting a physical as well as visual resolution to the simulation, so it's pretty important: affecting both meaningful output and practical computation time. 
+The `nx1` variable sets the *cell number* in that (x) direction. This is directly akin to setting a physical as well as visual resolution to the simulation, so it's pretty important: affecting both meaningful output and practical computation time. 
 
-The "x1min" and "x1max" variables define -- in physical code units -- the inner and outer boundaries. (Left and right horizontal, down and up vertical.) 
+The `x1min` and `x1max` variables define -- in physical code units -- the inner and outer boundaries. (Left and right horizontal, down and up vertical.) 
 
 Finally, boundary conditions. The three options available are "reflecting," "periodic," and "outflow." These mostly do as they suggest. For example, outflow can be used when streams are expected to carry gas out beyond the simulated system, and reflected can be used in cases of symmetry to simplify computational complexity in larger environments, e.g., in our case either side of a galactic disk. 
 
@@ -171,23 +171,23 @@ This section sparsely informs thermal properties of the mesh's physics.
 
 Gamma indicates degrees of freedom in the equipartition theorem and such, and we set it to 5/2 = 2.5 for the generic CGM environment. 
 
-Meanwhile "grav_acc2" is the parameter specifying gravitational acceleration, which in Athena++ is generally assumed to be a linear gradient like that we see on the surface of Earth; in the CGM environment this is a fair approximation. The default is calculated for a generic Milky Way-esque spiral galaxy using centripetal acceleration in a force equilibrium with the typical physical values for velocity and radius.
+Meanwhile `grav_acc2` is the parameter specifying gravitational acceleration, which in Athena++ is generally assumed to be a linear gradient like that we see on the surface of Earth; in the CGM environment this is a fair approximation. The default is calculated for a generic Milky Way-esque spiral galaxy using centripetal acceleration in a force equilibrium with the typical physical values for velocity and radius.
 
 ## Problem
 
-Finally, most of what the CGM Virtual Environment is envisioned to do is accomplished via the "problem" section of the parameter input file. 
+Finally, most of what the CGM Virtual Environment is envisioned to do is accomplished via the `problem` section of the parameter input file. 
 
-There is the ambient density ("damb") which sets the baseline for the matter distribution profile in the simulation's initial mesh. 
+There is the ambient density (`damb`) which sets the baseline for the matter distribution profile in the simulation's initial mesh. 
 
-When magnetic fields are enabled, their strength is determined by the ratio of their pressure to that of the thermal gas in the ambient environment, or the "pbrat" parameter in the file. The angle of the magnetic field vectors relative to the horizontal axis is set by "angle." 
+When magnetic fields are enabled, their strength is determined by the ratio of their pressure to that of the thermal gas in the ambient environment, or the `pbrat` parameter in the file. The angle of the magnetic field vectors relative to the horizontal axis is set by `angle.` 
 
-Astrophysical cooling is a significant component of the CVE, and is defined in terms of the ratio of cooling time to gravitational free-fall dynamical time, "trat," with smaller values corresponding to more powerful and effective cooling mechanisms. 
+Astrophysical cooling is a significant component of the CVE, and is defined in terms of the ratio of cooling time to gravitational free-fall dynamical time, `trat`, with smaller values corresponding to more powerful and effective cooling mechanisms. 
 
-The atmospheric scale height, "H," corresponds to the height (here, above the galactic disk) at which the quantity in question -- density -- falls off by a single e-folding. 
+The atmospheric scale height, `H`, corresponds to the height (here, above the galactic disk) at which the quantity in question -- density -- falls off by a single e-folding. 
 
-But most relevantly we have the environment parameter "envr" which specifies which type of circumgalactic environment is to be computed. This is a continuously evolving set of possibilities, and all suggestions for further relevant simulation environments are welcome for consideration. 
+But most relevantly we have the environment parameter `envr` which specifies which type of circumgalactic environment is to be computed. This is a continuously evolving set of possibilities, and all suggestions for further relevant simulation environments are welcome for consideration. 
 
-For now, we support a generic CGM environment set by the ambience + perturbations of McCourt, et al., 2012, set by "1" and with "2" a generic spherical cloud crushing setup which we hope will be parallel with the cloudlets scenarios. (Perhaps both options even will be available?) If the cloud crushing problem is chosen for "envr," then the radius of the cloud is set with the "radius" parameter.
+For now, we support a generic CGM environment set by the ambience + perturbations of McCourt, et al., 2012, set by `1` and with `2` a generic spherical cloud crushing setup which we hope will be parallel with the cloudlets scenarios. [Perhaps both options even will be available?] If the cloud crushing problem is chosen for "envr," then the radius of the cloud is set with the "radius" parameter.
 
 # Output File Processing
 
