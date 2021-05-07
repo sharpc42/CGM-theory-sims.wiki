@@ -33,43 +33,53 @@ You’ve downloaded both the CGM Virtual Environment and Athena++ to your platfo
 
 * For output file processing, you’ll simply need to decide where in your file system you want it to take place, for organization’s sake, then copy and paste the [relevant Python files] to that location. Whenever you run a simulation, you’ll want to copy and paste the output files, of the type you specify in the parameter input text file (typically either `.vtk` or `.athdf`), from the `bin` folder in your Athena++ directory to that file location which you’ve designated for processing.
 
-**Command Line Quick Tutorial**
-
-This section is intended for those without exposure to or experience with *NIX system command line as you’d find in a Linux or Mac OS, for example. If you are at least in the ballpark of an expert here, you can probably skip this without fear of future pitfalls.
-
 ## Running From a PC
 
 This is the simple part. If you’re running the CGM Virtual Environment and Athena++ from your home computer, then chances are you’re running in serial: for instance, perhaps you are perfecting some modifications or trial setups in a quick, iterative fashion. This form of computation means setup is straightforward. Let’s begin.
 
 Once you’ve gotten the relevant files in their respective folders as was previously detailed, you just need to hop into your OS command line and start inputting.
 
-First, Athena++ needs to be configured correctly. Make sure you’re in the `athena-public-version` parent folder. Then, type in the following: which for a serial setup is the generic, always-needed command sans magnetic fields:
+The CGM Virtual Environment was designed specifically to facilitate easy execution of Athena++ with respect to given CGM meshes. So all you need to do is type in a command in the form of
 
-    ./configure.py --prob cgm
+    sh cve.sh [qty] [qmn] [qmx]
 
-This tells Athena++ that you are running the `cgm.cpp` problem file we’ve provided.
+Let's unpack this.
 
-Next, type in `make clean` then `make`. This erases previous versions of key files, in particular the main `athena` file, and then builds new ones from the specified problem files with the passed keys, of which in this baseline command we have passed none.
+First, this is a shell script. That means that the program is basically a bunch of terminal commands you could have typed in and entered yourself if you weren't so lazy. Literally though, it's a fancy way of pre-typing in terminal commands, all of which will then be dropped at the snap of the digital fingers. Thank you automation.
 
-**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra `-b` to the above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
+From there, we have three optional *arguments* which are denoted by the textual commands which the internal code recognizes, except within brackets. We have `qty` which says which quantity you want to track for visualization and analysis, then `qmn` and `qmx` which specify the minimum and maximum values you're interested in of this quantity.
 
-(You can pass other keys which affect various things to include parallel computation, which we cover in the companion section. If you’re interested, you can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
+A typical run of the CGM, for example, might be
 
-After you type in `make` and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under `Contact` — change directories to the `bin` folder. 
+    sh cve.sh rho 0 2473
 
-Now you’re ready to run a simulation!
+This says to run the CVE with attention to the density `rho` (which tends to most directly what one would *see* if possibly looking at this astrophysical environment) with minimum and maximum quantities of `0` and `2473` respectively. These are _code units_ which we'll go over in the `Overview` section.
 
-To do that, once in the “bin” folder, type
+That's it. Really.
 
-    ./athena -i athinput.cgm
+## Input File
 
-This tells Athena++ to execute using the parameter input text file we’ve provided. To understand how to setup different CGM scenarios, check out the parameter input file section coming up here in a bit.
+This all requires a user-provided parameter input file `athinput.cgm` which was provided with the download. This is the workhorse of the CVE. But what would you want to do with it?
 
-Once the simulation is completed, copy and paste the output files to your own designated output processing folder for visualization and analysis using our rendering and plotting code. We’ll cover this in detail under `Output File Processing.`
+First, there's the stuff we need to make sure that Athena++ configures correctly for the problem you desire.
+
+Want magnetic fields? Make sure to head to the `<problem>` subsection, and edit `mag_fields to be `1` (`True`) instead of `0` (`False`) which is also the default. This makes it a magnetohydrodynamic simulation run instead of a plain hydrodynamic one. Other useful options are in there, and we'll cover them in the `Parameter Input` section.
+
+If something goes wrong, if an error message is given, if an exception is thrown, please copy and paste it into a message to us via the info provided in the `Contact` section. If you learn something, don't keep it to yourself!
+
+The CVE should provide at least images if not an animation of the simulation output depending on the preferences you set. These will again be covered in the all-important `Parameter Input` section as well as the `Output File Processing` section.
+
+
+
+
 
 ## Running From Hyak
 
-This is fairly more complicated. While you can run serial on a single node on a supercomputer (in which case, see the previous instructions), the whole fun of it is to run in parallel with multiple nodes according to your system provider. This is typically for the really ridiculous setups of super high resolutions and detailed meshes, that kind of thing. Let’s begin.
+In essence, high-performance computing (HPC) proceeds similarly to the process described above. But there are both more setup options and different file systems to consider.
+
+Before we get lost in the depth of details, let's be clear. At the end of the day, a supercomputer simulation in the CVE via Athena++ proceeds via the same process described above.
+
+Conceptually, though, this is fairly more complicated. While you can run serial on a single node on a supercomputer (in which case, see the previous instructions), the whole fun of it is to run in parallel with multiple nodes according to your system provider. This is typically for the really ridiculous setups of super high resolutions and detailed meshes, that kind of thing. Let’s begin.
 
 ### Hyak-specific Instructions
 
@@ -81,27 +91,29 @@ This is a quick overview of the information available at the [official Hyak wiki
 
 Once you’ve gotten the relevant files in their respective folders, unlike with serial processing you have a bit more preliminary legwork to do. Outputs for parallel computations are best handled for us with the `hdf5` format. See the `Output File Processing` for install instructions. [where there will be install instructions for this including what the below-mentioned “your hdf5 location” would be referring to.]
 
-First, Athena++ needs to be configured correctly. Make sure you’re in the “athena-public-version” parent folder. Then, type in the following, which is your baseline parallel command sans magnetic fields:
+This proceeds similarly to the personal PC process. You just need to type in
 
-    ./configure.py --prob cgm -mpi -hdf5 --hdf5_path [your hdf5 location] --cxx icc
+    sh cve.sh [qty] [qmn] [qmx]
 
-This tells Athena++ several things: first, that you are running the `cgm.cpp` problem file we’ve provided; second, that you are running in parallel on multiple nodes (the number of which you already specified) with MPI; third, that you are using “hdf5” for output files (though they specifically come out of Athena++ as `.athdf`); fourth, that you are using ICC for the C++ compiler.
+with appropriate inputs for desired quantity of analysis and its minimum and maximum: for instance `rho 0 2473` would be appropriate in our code units.
 
-Next, type in `make clean` and then `make.` This erases previous versions of key files, in particular the main `athena` file, and then builds new ones from the specified problem files with the extra keys such as `-mpi` which we’ve passed above.
+There are other special parameter inputs you need to consider in the `athinput.cgm` file. Let's go over these ones. For redundancy, we'll go over them again in a special section dedicated to the paraminput file.
 
-**Magnetic Fields**: The main key you would want to pass is the one to enable magnetic fields. Just type in an extra `-b` to your above command if you want to do that. Otherwise the simulation will proceed once started in a purely hydrodynamic environment instead of a magnetohydrodynamic one.
+Here's what we assume what you want by running the CVE in an HPC context like this. 
 
-(You can pass other keys which affect various things. You can find the whole list of possibilities [here](https://github.com/PrincetonUniversity/athena-public-version/wiki/Configuring).)
+First, we assume you want parallel processing *if* you set `parallel` to `1` (`True`) in the paraminput file. We default to `0` otherwise.
 
-After you type in `make` and the ensuing process completes without error — if it doesn’t, please let us know what happens in detail, including any and all nightmarish command line error output, via the provided information under `Contact` — change directories to the “bin” folder. Now you’re ready to run a simulation!
+Second, we need to handle file outprocessing in the `hdf5` format, which with Athena++ language is the `.ahdf` file extension. There are complexities associated with this, which are handled by you making sure the `file_type` parameter under the subsection `<output2>` says `hdf5` otherwise Athena++ will not be happy. (You can do parallel processing with `.vtk` files after all, but this highly *un*recommended for the CVE.) 
 
-To do that, once in the “bin” folder, type
+A file path will need to be specified by `adhf_path` under the subsection `<extra>` in the paraminput file.
 
-    ./athena -i athinput.cgm
+There's also the question of C++ compiler. We assume `icc` for the Hyak computation environment. If that's not okay, please say so in the CVE paraminput file via the `cxx` parameter within the `<extra>` subsection.
 
-This tells Athena++ to execute using the parameter input text file we’ve provided. To understand how to setup different CGM scenarios, check out the parameter input file section coming up here in a bit.
+That should do it, assuming HDF5 is set up right. (See 'Output File Processing`.) Again, if there are errors, please contact us under the info in the `Contact` section.
 
-Once the simulation is completed, copy and paste the output files to your own designated output processing folder for visualization and analysis using our rendering and plotting code. We’ll cover this in detail under “Output File Processing.”
+
+
+
 
 # The Parameter Input File
 
